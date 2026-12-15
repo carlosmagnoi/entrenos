@@ -51,7 +51,7 @@ Sem as variáveis configuradas, o app mostra a página pública e uma tela expli
 | Variável | Onde encontrar |
 | --- | --- |
 | `VITE_SUPABASE_URL` | Supabase → Project Settings → API → Project URL |
-| `VITE_SUPABASE_ANON_KEY` | Supabase → Project Settings → API → chave `anon` / `publishable` |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | Supabase → Project Settings → API Keys → chave `publishable` (`sb_publishable_...`). Projetos antigos podem usar `VITE_SUPABASE_ANON_KEY` com a chave `anon`. Nunca use a `secret`/`service_role`. |
 | `VITE_APP_URL` | URL pública do app (ex.: `https://entrenos.vercel.app`). Usada nos links de convite e e-mails |
 
 > ⚠️ **Nunca** coloque a chave `service_role` em uma variável `VITE_*`: tudo que começa com `VITE_` vai para o navegador.
@@ -95,7 +95,7 @@ Elas geram apenas notificações **dentro do app**. Envio por e-mail/WhatsApp ai
 
 **GitHub Pages:** o workflow `.github/workflows/deploy-pages.yml` publica automaticamente a cada push na `main`, em `https://SEU-USUARIO.github.io/entrenos/`.
 1. Settings → Pages → *Source*: **GitHub Actions** (repositórios privados exigem plano pago do GitHub).
-2. Settings → Secrets and variables → Actions → aba **Variables**: crie `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` (chave pública) e `VITE_APP_URL` (`https://SEU-USUARIO.github.io/entrenos`). Sem elas, o site mostra a página inicial e a tela de configuração.
+2. Settings → Secrets and variables → Actions → aba **Variables**: crie `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` (chave pública `sb_publishable_...`; ou `VITE_SUPABASE_ANON_KEY` com a chave anon legada) e `VITE_APP_URL` (`https://SEU-USUARIO.github.io/entrenos`). Sem elas, o site mostra a página inicial e a tela de configuração.
 3. No Supabase, use a URL do Pages como *Site URL* e adicione `https://SEU-USUARIO.github.io/entrenos/**` às *Redirect URLs*.
 4. Actions → "Publicar no GitHub Pages" → *Run workflow* para republicar após mudar as variáveis.
 

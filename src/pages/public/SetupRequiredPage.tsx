@@ -13,7 +13,7 @@ export function SetupRequiredPage() {
         <ol className="mt-5 list-decimal space-y-2 pl-5 text-sm text-slate-700">
           <li>Crie um projeto em supabase.com e aplique as migrations da pasta <code className="rounded bg-slate-100 px-1">supabase/migrations</code>.</li>
           <li>Copie <code className="rounded bg-slate-100 px-1">.env.example</code> para <code className="rounded bg-slate-100 px-1">.env.local</code>.</li>
-          <li>Preencha <code className="rounded bg-slate-100 px-1">VITE_SUPABASE_URL</code> e <code className="rounded bg-slate-100 px-1">VITE_SUPABASE_ANON_KEY</code> (chave pública).</li>
+          <li>Preencha <code className="rounded bg-slate-100 px-1">VITE_SUPABASE_URL</code> e <code className="rounded bg-slate-100 px-1">VITE_SUPABASE_PUBLISHABLE_KEY</code> (chave pública <code className="rounded bg-slate-100 px-1">sb_publishable_...</code>; a antiga <code className="rounded bg-slate-100 px-1">VITE_SUPABASE_ANON_KEY</code> também funciona).</li>
           <li>Reinicie o servidor de desenvolvimento.</li>
         </ol>
         <p className="mt-5 text-xs text-slate-500">Nunca use a chave service_role no frontend. Veja o README para o passo a passo completo.</p>
