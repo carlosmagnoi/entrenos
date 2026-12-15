@@ -11,6 +11,6 @@ export const supabase: SupabaseClient = isSupabaseConfigured
     })
   : (new Proxy({}, {
       get() {
-        throw new Error('Supabase não configurado. Defina VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY.')
+        throw new Error('Supabase não configurado. Defina VITE_SUPABASE_URL e VITE_SUPABASE_PUBLISHABLE_KEY.')
       },
     }) as SupabaseClient)
