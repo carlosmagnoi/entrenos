@@ -5,7 +5,9 @@ const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined
 export const env = {
   supabaseUrl: url?.trim() ?? '',
   supabaseAnonKey: anonKey?.trim() ?? '',
-  appUrl: ((import.meta.env.VITE_APP_URL as string | undefined) ?? (typeof window !== 'undefined' ? window.location.origin : '')).replace(/\/$/, ''),
+  // URL pública do app, incluindo a subpasta quando publicado no GitHub Pages (ex.: /entrenos)
+  appUrl: ((import.meta.env.VITE_APP_URL as string | undefined) ||
+    (typeof window !== 'undefined' ? window.location.origin + import.meta.env.BASE_URL : '')).replace(/\/$/, ''),
 }
 
 export const isSupabaseConfigured = Boolean(

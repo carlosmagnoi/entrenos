@@ -93,6 +93,12 @@ Elas geram apenas notificações **dentro do app**. Envio por e-mail/WhatsApp ai
 
 **Netlify:** importe o repositório; o `netlify.toml` já define build, publicação e redirecionamentos. Adicione as variáveis em Site settings → Environment variables.
 
+**GitHub Pages:** o workflow `.github/workflows/deploy-pages.yml` publica automaticamente a cada push na `main`, em `https://SEU-USUARIO.github.io/entrenos/`.
+1. Settings → Pages → *Source*: **GitHub Actions** (repositórios privados exigem plano pago do GitHub).
+2. Settings → Secrets and variables → Actions → aba **Variables**: crie `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` (chave pública) e `VITE_APP_URL` (`https://SEU-USUARIO.github.io/entrenos`). Sem elas, o site mostra a página inicial e a tela de configuração.
+3. No Supabase, use a URL do Pages como *Site URL* e adicione `https://SEU-USUARIO.github.io/entrenos/**` às *Redirect URLs*.
+4. Actions → "Publicar no GitHub Pages" → *Run workflow* para republicar após mudar as variáveis.
+
 Depois de publicar, atualize `VITE_APP_URL` e as URLs de redirecionamento no Supabase com o domínio final.
 
 ## Arquitetura

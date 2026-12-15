@@ -35,26 +35,31 @@ const NotificationsPage = named(() => import('@/pages/app/NotificationsPage'), '
 const AccountPage = named(() => import('@/pages/app/AccountPage'), 'AccountPage')
 const SuperadminPage = named(() => import('@/pages/superadmin/SuperadminPage'), 'SuperadminPage')
 
+/** Subpasta de publicação (ex.: /entrenos no GitHub Pages). */
+const ROUTER_BASENAME = import.meta.env.BASE_URL.replace(/\/$/, '') || undefined
+
 const page = (el: ReactNode) => <Suspense fallback={<LoadingState />}>{el}</Suspense>
 
 export default function App() {
   if (!isSupabaseConfigured) {
     return (
-      <BrowserRouter>
-        <Routes>
-          <Route element={<PublicLayout />}>
-            <Route index element={<LandingPage />} />
-            <Route path="termos" element={page(<TermsPage />)} />
-            <Route path="*" element={<SetupRequiredPage />} />
-          </Route>
-        </Routes>
+      <BrowserRouter basename={ROUTER_BASENAME}>
+        <AuthProvider>
+          <Routes>
+            <Route element={<PublicLayout />}>
+              <Route index element={<LandingPage />} />
+              <Route path="termos" element={page(<TermsPage />)} />
+              <Route path="*" element={<SetupRequiredPage />} />
+            </Route>
+          </Routes>
+        </AuthProvider>
       </BrowserRouter>
     )
   }
 
   return (
     <ErrorBoundary>
-      <BrowserRouter>
+      <BrowserRouter basename={ROUTER_BASENAME}>
         <ToastProvider>
           <ConfirmProvider>
             <AuthProvider>
