@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Verde escuro — cor principal da marca */
+  --color-brand-50: #eef7f3;
+  --color-brand-100: #d5ece2;
+  --color-brand-200: #acd8c6;
+  --color-brand-300: #78bca2;
+  --color-brand-400: #46997c;
+  --color-brand-500: #267c61;
+  --color-brand-600: #17634d;
+  --color-brand-700: #10503f;
+  --color-brand-800: #0b3d2e;
+  --color-brand-900: #072a20;
+  --color-brand-950: #041a14;
+
+  /* Superfícies */
+  --color-surface: #f6f8f7;
+  --color-line: #e5ebe8;
+
+  --radius-card: 1.25rem;
+  --shadow-card: 0 1px 2px rgb(7 42 32 / 0.04), 0 1px 3px rgb(7 42 32 / 0.04);
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-surface text-slate-800 antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-brand-500; }
+  ::selection { @apply bg-brand-100 text-brand-900; }
+}
+
+@layer components {
+  .card { @apply rounded-[var(--radius-card)] border border-line bg-white shadow-[var(--shadow-card)]; }
+  .tabular { font-variant-numeric: tabular-nums; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+}
