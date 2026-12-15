@@ -7,10 +7,10 @@ import { useAuth } from '@/contexts/AuthContext'
 import { APP } from '@/config/app'
 
 const links = [
-  { href: '/#como-funciona', label: 'Como funciona' },
-  { href: '/#recursos', label: 'Recursos' },
-  { href: '/#planos', label: 'Planos' },
-  { href: '/#faq', label: 'Dúvidas' },
+  { href: `${import.meta.env.BASE_URL}#como-funciona`, label: 'Como funciona' },
+  { href: `${import.meta.env.BASE_URL}#recursos`, label: 'Recursos' },
+  { href: `${import.meta.env.BASE_URL}#planos`, label: 'Planos' },
+  { href: `${import.meta.env.BASE_URL}#faq`, label: 'Dúvidas' },
 ]
 
 export function PublicLayout() {
